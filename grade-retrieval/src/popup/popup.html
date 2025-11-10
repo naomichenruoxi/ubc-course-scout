@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <style>
+      body {
+        font: 14px system-ui;
+        min-width: 300px;
+        padding: 10px;
+        background: #fafafa;
+      }
+      label { display: block; margin-bottom: 6px; }
+      input { width: 90%; margin-top: 2px; padding: 4px; font-size: 13px; }
+      button { margin-top: 8px; padding: 5px 10px; cursor: pointer; }
+      #result-card {
+        display: none;
+        margin-top: 12px;
+        border-top: 1px solid #ccc;
+        padding-top: 8px;
+      }
+      #section-select {
+        width: 100%;
+        margin: 5px 0;
+        padding: 3px;
+      }
+      #course-info p {
+        margin: 3px 0;
+        font-size: 13px;
+      }
+      #chart div {
+        height: 10px;
+        margin: 3px 0;
+        border-radius: 3px;
+        background: #4caf50;
+        transition: width 0.3s ease;
+      }
+      #chart {
+        position: relative;
+        margin-top: 8px;
+        height: 200px;
+        width: 100%;
+      }
+      pre { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <label>Campus
+        <input id="campus" value="UBCV" />
+      </label>
+      <label>Yearsession
+        <input id="ys" value="2024W" />
+      </label>
+      <label>Course (e.g., CPSC 221)
+        <input id="code" />
+      </label>
+      <button id="go">Fetch</button>
+
+      <!-- Result Section -->
+      <div id="result-card">
+        <label>Section:</label>
+        <select id="section-select"></select>
+
+        <div id="course-info">
+          <p><strong>Average:</strong> <span id="avg">—</span></p>
+          <p><strong>Median:</strong> <span id="median">—</span></p>
+          <p><strong>High:</strong> <span id="high">—</span></p>
+          <p><strong>Low:</strong> <span id="low">—</span></p>
+          <p><strong>Educator:</strong> <span id="educator">—</span></p>
+        </div>
+
+        <div id="chart"></div>
+      </div>
+
+      <pre id="out"></pre>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
+

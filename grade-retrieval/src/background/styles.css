@@ -1,0 +1,10 @@
+#ubc-grades-panel { margin-top: 8px; }
+.ubc-grades-pill {
+  border: 1px solid #ddd; border-radius: 999px; padding: 6px 10px; cursor: pointer; background: #fff;
+}
+.ubc-grades-card {
+  margin-top: 8px; padding: 10px; border: 1px solid #e4e4e4; border-radius: 10px; background: #fafafa;
+  max-width: 520px; font-size: 14px;
+}
+.ubc-grades-row { margin: 4px 0; }
+.ubc-grades-row.small { color: #666; font-size: 12px; }

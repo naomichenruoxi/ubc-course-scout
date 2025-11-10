@@ -1,0 +1,37 @@
+{
+    "manifest_version": 3,
+    "name": "UBC Course Scout",
+    "version": "0.1.0",
+    "description": "Quickly fetch UBC course grade distributions from UBC Grades.",
+    "permissions": ["storage"],
+    "host_permissions": ["https://ubcgrades.com/*"],
+  
+    "background": {
+      "service_worker": "grade-retrieval/src/background/service-worker.js"
+    },
+  
+    "action": {
+      "default_title": "UBC Grades",
+      "default_popup": "grade-retrieval/src/popup/popup.html"
+    },
+  
+    "content_scripts": [
+      {
+        "matches": [
+          "https://*.ubc.ca/*",
+          "https://*.students.ubc.ca/*",
+          "https://myworkday.ubc.ca/*"
+        ],
+        "js": ["grade-retrieval/src/background/content.js"],
+        "css": ["grade-retrieval/src/background/styles.css"],
+        "run_at": "document_idle"
+      }
+    ],
+  
+    "icons": {
+      "128": "grade-retrieval/src/background/icon.png"
+    }
+}
+  
+  
+  
